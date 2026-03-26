@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - 时尚女装品牌</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">LUXE</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html">商品列表</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="login-btn">登录</button>
+                <button class="register-btn">注册</button>
+                <div class="cart-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="carousel">
+            <div class="carousel-slide active">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20woman%20wearing%20fashionable%20spring%20dress%20in%20minimalist%20style&image_size=landscape_16_9" alt="春季新品">
+                <div class="carousel-content">
+                    <h1>春季新品上市</h1>
+                    <p>探索2024最新时尚潮流</p>
+                    <a href="products.html" class="btn btn-primary">立即选购</a>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20female%20model%20wearing%20casual%20wear%20in%20urban%20setting&image_size=landscape_16_9" alt="休闲系列">
+                <div class="carousel-content">
+                    <h1>休闲时尚系列</h1>
+                    <p>舒适与时尚的完美结合</p>
+                    <a href="products.html" class="btn btn-primary">查看更多</a>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=stylish%20woman%20in%20formal%20business%20attire&image_size=landscape_16_9" alt="职场穿搭">
+                <div class="carousel-content">
+                    <h1>职场优雅系列</h1>
+                    <p>展现专业与品味</p>
+                    <a href="products.html" class="btn btn-primary">探索系列</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">新品推荐</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="1">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fashionable%20women%20spring%20dress%20with%20floral%20pattern&image_size=square" alt="春季碎花连衣裙" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">春季碎花连衣裙</h3>
+                        <p class="product-price">¥299</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+                <div class="product-card" data-id="2">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20white%20blouse%20for%20women&image_size=square" alt="简约白衬衫" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">简约白衬衫</h3>
+                        <p class="product-price">¥199</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+                <div class="product-card" data-id="3">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=stylish%20high%20waisted%20jeans%20for%20women&image_size=square" alt="高腰牛仔裤" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">高腰牛仔裤</h3>
+                        <p class="product-price">¥249</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+                <div class="product-card" data-id="4">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20knit%20sweater%20for%20women&image_size=square" alt="优雅针织衫" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">优雅针织衫</h3>
+                        <p class="product-price">¥279</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section" style="background-color: #f8f8f8;">
+        <div class="container">
+            <h2 class="section-title">热销商品</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="5">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=popular%20women%20jacket%20in%20casual%20style&image_size=square" alt="休闲夹克" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">休闲夹克</h3>
+                        <p class="product-price">¥329</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+                <div class="product-card" data-id="6">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chic%20women%20skirt%20in%20modern%20design&image_size=square" alt="时尚半身裙" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">时尚半身裙</h3>
+                        <p class="product-price">¥179</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+                <div class="product-card" data-id="7">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=comfortable%20women%20leggings%20in%20black&image_size=square" alt="舒适打底裤" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">舒适打底裤</h3>
+                        <p class="product-price">¥129</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+                <div class="product-card" data-id="8">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=trendy%20women%20hoodie%20in%20pastel%20color&image_size=square" alt="时尚连帽卫衣" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">时尚连帽卫衣</h3>
+                        <p class="product-price">¥219</p>
+                        <button class="add-to-cart">加入购物车</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="about.html">品牌故事</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                        <li><a href="#">招聘信息</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">购物指南</a></li>
+                        <li><a href="#">配送信息</a></li>
+                        <li><a href="#">退换货政策</a></li>
+                        <li><a href="#">常见问题</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>支付方式</h3>
+                    <ul>
+                        <li><a href="#">支付宝</a></li>
+                        <li><a href="#">微信支付</a></li>
+                        <li><a href="#">银行卡支付</a></li>
+                        <li><a href="#">货到付款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <ul>
+                        <li><a href="#">微信公众号</a></li>
+                        <li><a href="#">微博</a></li>
+                        <li><a href="#">小红书</a></li>
+                        <li><a href="#">抖音</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- New User Modal -->
+    <div id="newUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">欢迎来到 LUXE</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div style="text-align: center;">
+                <h3>新用户专享优惠</h3>
+                <p>注册即送50元优惠券</p>
+                <p style="margin: 20px 0;">满299元即可使用</p>
+                <button class="btn btn-primary" style="margin-right: 10px;">立即注册</button>
+                <button class="btn btn-outline" onclick="document.getElementById('newUserModal').classList.remove('active')">稍后再说</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">登录</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">邮箱</label>
+                    <input type="email" name="email" class="form-input" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" name="password" class="form-input" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">登录</button>
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>使用其他方式登录</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;">微信登录</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;">支付宝登录</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">注册</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">邮箱</label>
+                    <input type="email" name="email" class="form-input" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" name="password" class="form-input" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">确认密码</label>
+                    <input type="password" name="confirmPassword" class="form-input" placeholder="请再次输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">注册</button>
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>使用其他方式注册</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;">微信注册</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;">支付宝注册</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">购物车</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="cart-items" style="max-height: 400px; overflow-y: auto;">
+                <!-- 购物车商品将通过 JavaScript 动态渲染 -->
+            </div>
+            <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h4>总计：</h4>
+                    <h4 class="cart-total">¥0.00</h4>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">去结算</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

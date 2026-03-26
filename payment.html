@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付 - LUXE</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .payment-section {
+            padding: 60px 0;
+        }
+        
+        .payment-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .payment-form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .payment-method {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+        
+        .payment-method:hover {
+            border-color: #0066cc;
+            background-color: #f0f7ff;
+        }
+        
+        .payment-method.active {
+            border-color: #0066cc;
+            background-color: #f0f7ff;
+        }
+        
+        .payment-radio {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .payment-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .payment-desc {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .bank-card-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        
+        .payment-qr {
+            background: #f8f8f8;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .payment-info {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .info-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .order-info {
+            margin-bottom: 30px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-label {
+            color: #666;
+        }
+        
+        .info-value {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .amount-section {
+            margin-bottom: 30px;
+        }
+        
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+        }
+        
+        .amount-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .amount-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .pay-btn {
+            width: 100%;
+            padding: 15px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .pay-btn:hover {
+            background: #0052a3;
+        }
+        
+        .pay-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .payment-status {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .status-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .status-icon.success {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .status-icon.error {
+            background: #ffebee;
+            color: #f44336;
+        }
+        
+        .status-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .status-desc {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .payment-form,
+            .payment-info {
+                padding: 30px 20px;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .bank-card-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-info {
+                position: static;
+            }
+            
+            .qr-code {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">LUXE</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html">商品列表</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="login-btn">登录</button>
+                <button class="register-btn">注册</button>
+                <div class="cart-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Payment Section -->
+    <section class="payment-section">
+        <div class="container">
+            <h1 style="text-align: center; font-size: 32px; font-weight: 600; margin-bottom: 40px; color: #333;">支付</h1>
+            
+            <div class="payment-container">
+                <!-- Payment Form -->
+                <div class="payment-form">
+                    <!-- Payment Methods -->
+                    <div class="form-section">
+                        <h2 class="section-title">选择支付方式</h2>
+                        <div class="payment-methods">
+                            <div class="payment-method active" data-method="alipay">
+                                <input type="radio" name="payment" class="payment-radio" checked>
+                                <svg class="payment-icon" viewBox="0 0 24 24" fill="currentColor" style="color: #1677FF;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                <div class="payment-name">支付宝</div>
+                                <div class="payment-desc">安全快捷的支付方式</div>
+                            </div>
+                            <div class="payment-method" data-method="wechat">
+                                <input type="radio" name="payment" class="payment-radio">
+                                <svg class="payment-icon" viewBox="0 0 24 24" fill="currentColor" style="color: #07C160;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                <div class="payment-name">微信支付</div>
+                                <div class="payment-desc">扫码支付更便捷</div>
+                            </div>
+                            <div class="payment-method" data-method="bankcard">
+                                <input type="radio" name="payment" class="payment-radio">
+                                <svg class="payment-icon" viewBox="0 0 24 24" fill="currentColor" style="color: #FF6B6B;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                <div class="payment-name">银行卡支付</div>
+                                <div class="payment-desc">支持多种银行卡</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bank Card Form -->
+                    <div class="form-section" id="bankCardForm" style="display: none;">
+                        <h2 class="section-title">银行卡信息</h2>
+                        <form class="bank-card-form">
+                            <div class="form-group full-width">
+                                <label class="form-label">持卡人姓名</label>
+                                <input type="text" class="form-input" placeholder="请输入持卡人姓名">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">银行卡号</label>
+                                <input type="text" class="form-input" placeholder="请输入银行卡号">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">有效期</label>
+                                <input type="text" class="form-input" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">CVV码</label>
+                                <input type="text" class="form-input" placeholder="安全码">
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Payment QR Code -->
+                    <div class="payment-qr" id="paymentQR" style="display: none;">
+                        <h3 style="margin-bottom: 20px; color: #333;">扫码支付</h3>
+                        <div class="qr-code">
+                            <div>
+                                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="width: 60px; height: 60px; margin-bottom: 10px;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                <p>请使用支付宝扫码</p>
+                            </div>
+                        </div>
+                        <p style="color: #666; font-size: 14px;">支付金额：<span style="color: #ff6b6b; font-weight: bold;">¥448</span></p>
+                        <p style="color: #999; font-size: 12px; margin-top: 10px;">请在5分钟内完成支付，超时订单将自动取消</p>
+                    </div>
+                </div>
+                
+                <!-- Payment Info -->
+                <div class="payment-info">
+                    <h2 class="info-title">订单信息</h2>
+                    
+                    <div class="order-info">
+                        <div class="info-row">
+                            <span class="info-label">订单编号</span>
+                            <span class="info-value">20240326123456</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">创建时间</span>
+                            <span class="info-value">2024-03-26 14:30:00</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">支付方式</span>
+                            <span class="info-value" id="selectedMethod">支付宝</span>
+                        </div>
+                    </div>
+                    
+                    <div class="amount-section">
+                        <div class="amount-row">
+                            <span class="amount-label">支付金额</span>
+                            <span class="amount-value">¥448</span>
+                        </div>
+                    </div>
+                    
+                    <button class="pay-btn" id="payBtn" onclick="startPayment()">立即支付</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="about.html">品牌故事</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                        <li><a href="#">招聘信息</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">购物指南</a></li>
+                        <li><a href="#">配送信息</a></li>
+                        <li><a href="#">退换货政策</a></li>
+                        <li><a href="#">常见问题</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>支付方式</h3>
+                    <ul>
+                        <li><a href="#">支付宝</a></li>
+                        <li><a href="#">微信支付</a></li>
+                        <li><a href="#">银行卡支付</a></li>
+                        <li><a href="#">货到付款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <ul>
+                        <li><a href="#">微信公众号</a></li>
+                        <li><a href="#">微博</a></li>
+                        <li><a href="#">小红书</a></li>
+                        <li><a href="#">抖音</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">登录</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">邮箱</label>
+                    <input type="email" name="email" class="form-input" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" name="password" class="form-input" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">登录</button>
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>使用其他方式登录</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;">微信登录</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;">支付宝登录</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">注册</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">邮箱</label>
+                    <input type="email" name="email" class="form-input" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" name="password" class="form-input" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">确认密码</label>
+                    <input type="password" name="confirmPassword" class="form-input" placeholder="请再次输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">注册</button>
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>使用其他方式注册</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;">微信注册</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;">支付宝注册</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">购物车</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="cart-items" style="max-height: 400px; overflow-y: auto;">
+                <!-- 购物车商品将通过 JavaScript 动态渲染 -->
+            </div>
+            <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h4>总计：</h4>
+                    <h4 class="cart-total">¥0.00</h4>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">去结算</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 支付页面功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const bankCardForm = document.getElementById('bankCardForm');
+            const paymentQR = document.getElementById('paymentQR');
+            const selectedMethod = document.getElementById('selectedMethod');
+            const payBtn = document.getElementById('payBtn');
+            
+            // 支付方式选择
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    const radio = this.querySelector('.payment-radio');
+                    radio.checked = true;
+                    
+                    const methodName = this.dataset.method;
+                    selectedMethod.textContent = this.querySelector('.payment-name').textContent;
+                    
+                    // 显示对应的表单或QR码
+                    if (methodName === 'bankcard') {
+                        bankCardForm.style.display = 'block';
+                        paymentQR.style.display = 'none';
+                    } else {
+                        bankCardForm.style.display = 'none';
+                        paymentQR.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 开始支付
+        function startPayment() {
+            const activeMethod = document.querySelector('.payment-method.active');
+            const methodName = activeMethod.dataset.method;
+            const paymentQR = document.getElementById('paymentQR');
+            
+            if (methodName === 'bankcard') {
+                // 银行卡支付逻辑
+                showNotification('银行卡支付处理中...');
+                setTimeout(() => {
+                    showPaymentResult(true);
+                }, 2000);
+            } else {
+                // 显示支付二维码
+                paymentQR.style.display = 'block';
+                
+                // 模拟支付成功
+                setTimeout(() => {
+                    showPaymentResult(true);
+                }, 5000);
+            }
+        }
+        
+        // 显示支付结果
+        function showPaymentResult(success) {
+            const paymentContainer = document.querySelector('.payment-container');
+            paymentContainer.innerHTML = `
+                <div class="payment-status" style="grid-column: 1 / -1;">
+                    <div class="status-icon ${success ? 'success' : 'error'}">
+                        ${success ? '✓' : '✗'}
+                    </div>
+                    <h3 class="status-title">${success ? '支付成功' : '支付失败'}</h3>
+                    <p class="status-desc">
+                        ${success ? '您的订单已支付成功，我们将尽快为您发货！' : '支付失败，请重试或选择其他支付方式'}
+                    </p>
+                    <div style="display: flex; gap: 20px; justify-content: center;">
+                        <a href="index.html" class="btn btn-primary">返回首页</a>
+                        <a href="orders.html" class="btn btn-outline">查看订单</a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

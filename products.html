@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品列表 - LUXE</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .products-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+            padding: 40px 0;
+        }
+        
+        .sidebar {
+            background: #f8f8f8;
+            padding: 30px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+        
+        .filter-section {
+            margin-bottom: 30px;
+        }
+        
+        .filter-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .filter-options {
+            list-style: none;
+        }
+        
+        .filter-options li {
+            margin-bottom: 10px;
+        }
+        
+        .filter-options input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        
+        .filter-options label {
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .filter-options label:hover {
+            color: #0066cc;
+        }
+        
+        .price-slider {
+            margin: 20px 0;
+        }
+        
+        .price-range {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .price-input {
+            width: 80px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .search-btn {
+            padding: 12px 20px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background-color: #0052a3;
+        }
+        
+        .sort-options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .sort-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .sort-btn.active {
+            background: #0066cc;
+            color: white;
+        }
+        
+        .sort-btn:hover:not(.active) {
+            background: #f5f5f5;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover:not(.active) {
+            background: #f5f5f5;
+        }
+        
+        .page-btn.active {
+            background: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+        
+        .category-nav {
+            display: flex;
+            gap: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        .category-item {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: #f8f8f8;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .category-item:hover {
+            background: #0066cc;
+            color: white;
+        }
+        
+        .category-item.active {
+            background: #0066cc;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .sidebar {
+                padding: 20px;
+            }
+            
+            .category-nav {
+                gap: 10px;
+                padding: 15px 0;
+            }
+            
+            .category-item {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">LUXE</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html" class="active">商品列表</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="login-btn">登录</button>
+                <button class="register-btn">注册</button>
+                <div class="cart-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Category Navigation -->
+    <div class="container">
+        <div class="category-nav">
+            <a href="#" class="category-item active">全部商品</a>
+            <a href="#" class="category-item">连衣裙</a>
+            <a href="#" class="category-item">上衣</a>
+            <a href="#" class="category-item">裤子</a>
+            <a href="#" class="category-item">外套</a>
+            <a href="#" class="category-item">配饰</a>
+            <a href="#" class="category-item">新品</a>
+            <a href="#" class="category-item">热销</a>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="container">
+        <div class="products-container">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3 class="filter-title">价格范围</h3>
+                    <div class="price-range">
+                        <input type="number" class="price-input" placeholder="最低" min="0">
+                        <span>-</span>
+                        <input type="number" class="price-input" placeholder="最高" min="0">
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">应用</button>
+                </div>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">尺码</h3>
+                    <ul class="filter-options">
+                        <li><input type="checkbox" id="size-xs"><label for="size-xs">XS</label></li>
+                        <li><input type="checkbox" id="size-s"><label for="size-s">S</label></li>
+                        <li><input type="checkbox" id="size-m"><label for="size-m">M</label></li>
+                        <li><input type="checkbox" id="size-l"><label for="size-l">L</label></li>
+                        <li><input type="checkbox" id="size-xl"><label for="size-xl">XL</label></li>
+                    </ul>
+                </div>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">颜色</h3>
+                    <ul class="filter-options">
+                        <li><input type="checkbox" id="color-black"><label for="color-black">黑色</label></li>
+                        <li><input type="checkbox" id="color-white"><label for="color-white">白色</label></li>
+                        <li><input type="checkbox" id="color-blue"><label for="color-blue">蓝色</label></li>
+                        <li><input type="checkbox" id="color-pink"><label for="color-pink">粉色</label></li>
+                        <li><input type="checkbox" id="color-green"><label for="color-green">绿色</label></li>
+                    </ul>
+                </div>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">品牌</h3>
+                    <ul class="filter-options">
+                        <li><input type="checkbox" id="brand-luxe"><label for="brand-luxe">LUXE</label></li>
+                        <li><input type="checkbox" id="brand-zara"><label for="brand-zara">ZARA</label></li>
+                        <li><input type="checkbox" id="brand-hm"><label for="brand-hm">H&M</label></li>
+                    </ul>
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; margin-top: 20px;">重置筛选</button>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="搜索商品...">
+                    <button class="search-btn">搜索</button>
+                </div>
+                
+                <!-- Sort Options -->
+                <div class="sort-options">
+                    <button class="sort-btn active">默认排序</button>
+                    <button class="sort-btn">价格从低到高</button>
+                    <button class="sort-btn">价格从高到低</button>
+                    <button class="sort-btn">销量优先</button>
+                    <button class="sort-btn">最新上架</button>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="products-grid">
+                    <div class="product-card" data-id="1">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fashionable%20women%20spring%20dress%20with%20floral%20pattern&image_size=square" alt="春季碎花连衣裙" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">春季碎花连衣裙</h3>
+                            <p class="product-price">¥299</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-id="2">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20white%20blouse%20for%20women&image_size=square" alt="简约白衬衫" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">简约白衬衫</h3>
+                            <p class="product-price">¥199</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-id="3">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=stylish%20high%20waisted%20jeans%20for%20women&image_size=square" alt="高腰牛仔裤" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">高腰牛仔裤</h3>
+                            <p class="product-price">¥249</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-id="4">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20knit%20sweater%20for%20women&image_size=square" alt="优雅针织衫" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">优雅针织衫</h3>
+                            <p class="product-price">¥279</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-id="5">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=popular%20women%20jacket%20in%20casual%20style&image_size=square" alt="休闲夹克" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">休闲夹克</h3>
+                            <p class="product-price">¥329</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-id="6">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chic%20women%20skirt%20in%20modern%20design&image_size=square" alt="时尚半身裙" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">时尚半身裙</h3>
+                            <p class="product-price">¥179</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-id="7">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=comfortable%20women%20leggings%20in%20black&image_size=square" alt="舒适打底裤" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">舒适打底裤</h3>
+                            <p class="product-price">¥129</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-id="8">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=trendy%20women%20hoodie%20in%20pastel%20color&image_size=square" alt="时尚连帽卫衣" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">时尚连帽卫衣</h3>
+                            <p class="product-price">¥219</p>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn">上一页</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn">下一页</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="about.html">品牌故事</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                        <li><a href="#">招聘信息</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">购物指南</a></li>
+                        <li><a href="#">配送信息</a></li>
+                        <li><a href="#">退换货政策</a></li>
+                        <li><a href="#">常见问题</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>支付方式</h3>
+                    <ul>
+                        <li><a href="#">支付宝</a></li>
+                        <li><a href="#">微信支付</a></li>
+                        <li><a href="#">银行卡支付</a></li>
+                        <li><a href="#">货到付款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <ul>
+                        <li><a href="#">微信公众号</a></li>
+                        <li><a href="#">微博</a></li>
+                        <li><a href="#">小红书</a></li>
+                        <li><a href="#">抖音</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">登录</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">邮箱</label>
+                    <input type="email" name="email" class="form-input" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" name="password" class="form-input" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">登录</button>
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>使用其他方式登录</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;">微信登录</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;">支付宝登录</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">注册</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">邮箱</label>
+                    <input type="email" name="email" class="form-input" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" name="password" class="form-input" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">确认密码</label>
+                    <input type="password" name="confirmPassword" class="form-input" placeholder="请再次输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">注册</button>
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>使用其他方式注册</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;">微信注册</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;">支付宝注册</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">购物车</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="cart-items" style="max-height: 400px; overflow-y: auto;">
+                <!-- 购物车商品将通过 JavaScript 动态渲染 -->
+            </div>
+            <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h4>总计：</h4>
+                    <h4 class="cart-total">¥0.00</h4>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">去结算</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
